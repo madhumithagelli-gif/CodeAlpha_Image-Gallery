@@ -1,0 +1,123 @@
+/* ==========================================================================
+   RESPONSIVE OVERRIDES - PIXEL GALLERY
+   ========================================================================== */
+
+/* Large screens and ultra-wide displays (4K, etc.) */
+@media (min-width: 1600px) {
+    :root {
+        --max-width: 1600px;
+    }
+    
+    .gallery-grid {
+        column-count: 5;
+        column-gap: 2rem;
+    }
+    
+    .gallery-card {
+        margin-bottom: 2rem;
+    }
+}
+
+/* Desktop Displays */
+@media (max-width: 1400px) {
+    .gallery-grid {
+        column-count: 4;
+        column-gap: 1.5rem;
+    }
+}
+
+/* Laptops and Small Desktops */
+@media (max-width: 1100px) {
+    .gallery-grid {
+        column-count: 3;
+    }
+    
+    .navbar-container {
+        padding: 0 1.5rem;
+    }
+    
+    .footer-top {
+        gap: 2rem;
+        padding-top: 4rem;
+    }
+}
+
+/* Tablets (Portrait & Landscape) */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 70px;
+    }
+    
+    .gallery-grid {
+        column-count: 2;
+        column-gap: 1.25rem;
+    }
+    
+    .gallery-card {
+        margin-bottom: 1.25rem;
+    }
+    
+    .gallery-section {
+        padding: 4rem 1rem;
+    }
+    
+    .hero-content {
+        margin-bottom: 3.5rem;
+    }
+    
+    .lightbox-body {
+        padding: 1.5rem 0.5rem;
+    }
+}
+
+/* Mobile Devices (Portrait) */
+@media (max-width: 576px) {
+    .gallery-grid {
+        column-count: 1;
+    }
+    
+    .filters-wrapper {
+        gap: 0.5rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .search-container {
+        margin-bottom: 2rem;
+    }
+    
+    .search-wrapper {
+        padding: 0.4rem 1rem;
+    }
+    
+    .footer-top {
+        padding-bottom: 2rem;
+    }
+}
+
+/* Print Styles (Accessibility/Fallback) */
+@media print {
+    .navbar, .hero-bg, .blob-container, .filters-container, .search-container, .scroll-indicator, .lightbox, .footer {
+        display: none !important;
+    }
+    
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+    
+    .gallery-grid {
+        column-count: 2 !important;
+        display: block !important;
+    }
+    
+    .gallery-card {
+        break-inside: avoid !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+    }
+}

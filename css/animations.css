@@ -1,0 +1,186 @@
+/* ==========================================================================
+   ANIMATIONS & EFFECTS - PIXEL GALLERY
+   ========================================================================== */
+
+/* 1. Page Preloader */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #020617;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity var(--transition-slow), pointer-events var(--transition-slow);
+}
+
+.loader-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.loader-logo {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loader-bar {
+    width: 150px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.loader-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: var(--border-radius-full);
+    animation: loaderBarMove 1.5s infinite ease-in-out;
+}
+
+/* 2. Keyframe Animations */
+
+/* Mesh GradientBG Shift */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Blobs */
+@keyframes floatBlob1 {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(100px, -80px) scale(1.1); }
+    66% { transform: translate(-50px, 120px) scale(0.95); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes floatBlob2 {
+    0% { transform: translate(0px, 0px) scale(1.05); }
+    33% { transform: translate(-120px, 60px) scale(0.9); }
+    66% { transform: translate(80px, -100px) scale(1.15); }
+    100% { transform: translate(0px, 0px) scale(1.05); }
+}
+
+@keyframes floatBlob3 {
+    0% { transform: translate(0px, 0px) scale(0.95); }
+    50% { transform: translate(-80px, -120px) scale(1.1); }
+    100% { transform: translate(0px, 0px) scale(0.95); }
+}
+
+/* Loader progress motion */
+@keyframes loaderBarMove {
+    0% { left: -50%; }
+    100% { left: 100%; }
+}
+
+/* Mouse Scroll Wheel slider */
+@keyframes scrollWheel {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(6px); opacity: 0.5; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Standard Fade In Up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Shimmer Skeleton placeholder */
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Spin animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Simple pulse effect */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Heart pop like animation */
+@keyframes heartPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.heart-pop {
+    animation: heartPop 0.4s ease;
+}
+
+/* Glow ring shimmer for filters */
+.glow-effect {
+    position: relative;
+}
+.glow-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 15px var(--primary);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    z-index: -1;
+    pointer-events: none;
+}
+.glow-effect:hover::after {
+    opacity: 0.5;
+}
+
+/* 3. Reveal on Scroll Utilities */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }

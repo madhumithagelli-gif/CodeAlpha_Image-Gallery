@@ -1,0 +1,74 @@
+/* ==========================================================================
+   DESIGN SYSTEM VARIABLES - PIXEL GALLERY
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Brand Color Tokens */
+    --primary: #38BDF8;      /* Sky */
+    --secondary: #8B5CF6;    /* Purple */
+    --accent: #EC4899;       /* Pink */
+    --highlight: #06B6D4;    /* Cyan */
+    --success: #10B981;
+    
+    /* Layout & Base Theme (Default Dark Theme) */
+    --bg-1: #020617;
+    --bg-2: #0F172A;
+    --bg-gradient: linear-gradient(135deg, #020617 0%, #0B0F19 50%, #0F172A 100%);
+    --card-bg: rgba(30, 41, 59, 0.4);
+    --card-bg-hover: rgba(30, 41, 59, 0.6);
+    --card-border: rgba(255, 255, 255, 0.06);
+    --card-border-hover: rgba(255, 255, 255, 0.12);
+    
+    --text-primary: #FFFFFF;
+    --text-secondary: #CBD5E1;
+    --text-muted: #64748B;
+    
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-bg-hover: rgba(15, 23, 42, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    
+    /* Typography */
+    --font-primary: 'Poppins', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+    
+    /* Animation / Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    /* Layout Tokens */
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    --border-radius-full: 9999px;
+    
+    --header-height: 80px;
+    --header-height-shrink: 64px;
+    --max-width: 1440px;
+}
+
+/* Light Theme Overrides */
+html.light-theme {
+    --bg-1: #F8FAFC;
+    --bg-2: #E2E8F0;
+    --bg-gradient: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 50%, #E2E8F0 100%);
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --card-bg-hover: rgba(255, 255, 255, 0.8);
+    --card-border: rgba(15, 23, 42, 0.06);
+    --card-border-hover: rgba(15, 23, 42, 0.12);
+    
+    --text-primary: #0F172A;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
+    
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-bg-hover: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(15, 23, 42, 0.06);
+    --glass-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
+    --card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+}
